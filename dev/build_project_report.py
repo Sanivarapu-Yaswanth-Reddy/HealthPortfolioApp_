@@ -1,7 +1,8 @@
-"""Builds the CBSE computer science investigatory project report on Health Portfolio (Word file).
+"""Builds the CBSE computer science investigatory project report on Healthify (Word file).
 
 Follows the layout of a typical school investigatory project: title page, certificate,
-acknowledgement, index, the chapters, and the complete source code (dev/code_listing.py) at the end.
+acknowledgement, index, the chapters, and the index of the source code.
+Build the source code PDF first: the index takes its page numbers from it.
 
     python dev/build_project_report.py <screenshots folder> <diagrams folder> <output .docx> [roll number]
 
@@ -31,13 +32,13 @@ INK = RGBColor(0x1E, 0x1E, 0x22)
 GREY = RGBColor(0x59, 0x59, 0x60)
 FONT = "Arial"
 YEAR = "2026-27"
-TITLE = "HEALTH PORTFOLIO: A PERSONAL HEALTH RECORD FOR FAMILIES AND DOCTORS"
+TITLE = "HEALTHIFY: A PERSONAL HEALTH RECORD FOR FAMILIES AND DOCTORS"
 STUDENTS = [("S. Yaswanth Reddy", "27"), ("V. Chandrahas Varma", "32")]
 OWNER = next((x for x in STUDENTS if x[1] == sys.argv[4]), None) if len(sys.argv) > 4 else None
 assert len(sys.argv) < 5 or OWNER, "no student has that roll number"
 SHOWN = [OWNER] if OWNER else STUDENTS                       # whose copy this is
 PARTNER = next((x for x in STUDENTS if x != OWNER), None)
-TEACHER, PRINCIPAL = "Shiva Prasad", "Nandita Sunkara"
+TEACHER, PRINCIPAL = "Subash", "Nandita Sunkara"
 CLASS_SECTION = "XII - B"
 GITHUB = "https://github.com/Sanivarapu-Yaswanth-Reddy/HealthPortfolioApp_"
 
@@ -330,7 +331,7 @@ for _ in range(1):
     P("**CERTIFICATE**", "center", size=15).runs[0].underline = True
     gap(2)
     who = lambda x: f"**{x[0]}** (Roll\u00a0Number\u00a0**{x[1]}**)"   # noqa: E731
-    rest = ("the computer science investigatory project titled **\u201cHealth Portfolio: A Personal Health Record for "
+    rest = ("the computer science investigatory project titled **\u201cHealthify: A Personal Health Record for "
             "Families and Doctors\u201d** as equal partners, under the AISSCE practical course prescribed by the CBSE, "
             "in this school during the academic year " + YEAR + ".")
     if OWNER:
@@ -368,7 +369,7 @@ p.add_run().add_break(WD_BREAK.PAGE)
 gap(4)
 P("**ACKNOWLEDGEMENT**", "center", size=15)
 gap(1)
-work = "**\u201cHealth Portfolio: A Personal Health Record for Families and Doctors\u201d**"
+work = "**\u201cHealthify: A Personal Health Record for Families and Doctors\u201d**"
 thanks = [
     f"We would like to express our sincere gratitude to our teacher, **{TEACHER}**, PGT Computer Science, "
     f"and to our principal, **{PRINCIPAL}**, for giving us the opportunity to work on this project, {work}. "
@@ -415,7 +416,7 @@ P("In most Indian homes the family\u2019s medical history is a plastic folder. I
   "four different labs, old prescriptions, and perhaps a discharge summary that nobody can find on the day it is "
   "needed. A new doctor has to start from what the patient remembers, and tests are done again because the last "
   "report is at home.")
-P("**Health Portfolio** is our attempt to replace that folder with one web application, a single place where a "
+P("**Healthify** is our attempt to replace that folder with one web application, a single place where a "
   "person, their family and their doctors can meet around the same record. A person types in lab results or lets "
   "the app read them from a PDF. The app says whether each value is low, normal or high for that person\u2019s age and "
   "gender, and draws how it has changed. Conditions, allergies, medicines, doctor visits and documents are kept "
@@ -442,8 +443,8 @@ P("Not every idea stayed. At one point the app had a complete hospital side, whi
   "It worked, but it made the app big and hard to explain, and in the end we took it out. The chapter on prototype "
   "development tells that story.")
 P("We followed the design-thinking steps used for school AI projects: define the problem, understand the users, "
-  "collect ideas, design, plan the data, then build a prototype and test it. The complete source code follows at "
-  "the end of this report.")
+  "collect ideas, design, plan the data, then build a prototype and test it. The complete source code is in a "
+  "separate document, and its index is at the end of this report.")
 
 H2("Importance of a Personal Health Record")
 numbered([
@@ -526,7 +527,7 @@ P("Instead of guessing, we listed what users need from official health sources (
   "Each need was marked met, partly met or missing, and the missing ones decided what to build next.")
 
 H2("Users and Their Problems")
-table(["User", "Their problems", "What Health Portfolio gives them"], [
+table(["User", "Their problems", "What Healthify gives them"], [
     ["Adults with a long-term condition", "Many reports from many labs; hard to see trends; forget medicine names",
      "One record, trends, alerts, suggested check-ups"],
     ["Parents", "Children\u2019s vaccination cards and reports are kept on paper", "Children\u2019s profiles within "
@@ -549,11 +550,11 @@ bullets([
 H2("Empathy Map")
 P("An empathy map records what a typical user **says, thinks, does and feels** (the 4 W\u2019s). This map describes "
   "a typical user drawn from our needs research; it does not quote any named person.")
-figure(os.path.join(DIAG, "empathy.png"), "Figure 1: Empathy map of a typical Health Portfolio user", width=16)
+figure(os.path.join(DIAG, "empathy.png"), "Figure 1: Empathy map of a typical Healthify user", width=16)
 
 # ================================================================== 7. objectives
 H1("Objectives")
-P("The main objective of Health Portfolio is to give every person a simple, safe and well-organised place for their "
+P("The main objective of Healthify is to give every person a simple, safe and well-organised place for their "
   "health information, which they can share with family and doctors on their own terms. The specific objectives "
   "are:")
 for head, pts in (
@@ -583,9 +584,9 @@ for head, pts in (
     bullets(pts)
 
 # ================================================================== 6a. centralised health unit
-H1("Health Portfolio: One Centralised Health Unit")
+H1("Healthify: One Centralised Health Unit")
 P("Looking after one person\u2019s health involves many people: the person, their family, the doctors they see and "
-  "the labs that test them. Today each of them holds only a small piece of the story. Health Portfolio\u2019s central "
+  "the labs that test them. Today each of them holds only a small piece of the story. Healthify\u2019s central "
   "idea is that **the person\u2019s record is the one place where all of it meets**, and the person decides who can "
   "see it.")
 
@@ -599,10 +600,10 @@ table(["Who", "Friction today, without one record"], [
                    "current medicines when it matters"],
 ], widths=[5, 11])
 
-H2("How Health Portfolio Centralises Care")
-P("Health Portfolio places the person at the centre and connects everyone involved in their care to one record, "
+H2("How Healthify Centralises Care")
+P("Healthify places the person at the centre and connects everyone involved in their care to one record, "
   "always through the person\u2019s choice.")
-figure(os.path.join(DIAG, "hub.png"), "Figure 2: Health Portfolio as one centralised unit for a person\u2019s care",
+figure(os.path.join(DIAG, "hub.png"), "Figure 2: Healthify as one centralised unit for a person\u2019s care",
        width=11.5)
 bullets([
     "**One record for life:** results, medicines, allergies, conditions, lifestyle, doctor visits and documents are "
@@ -615,7 +616,7 @@ bullets([
     "relevant.",
 ])
 
-H2("Seeing a Doctor With Health Portfolio")
+H2("Seeing a Doctor With Healthify")
 numbered([
     "**Before the visit:** the person opens Share with a doctor, writes who the link is for, chooses how long it "
     "works (1, 7 or 30 days) and, if they want, a PIN to tell the doctor separately.",
@@ -642,7 +643,7 @@ numbered([
 ])
 
 H2("Before and After")
-table(["Task", "Without Health Portfolio", "With Health Portfolio"], [
+table(["Task", "Without Healthify", "With Healthify"], [
     ["Telling the doctor past history", "From memory, often incomplete", "One structured doctor\u2019s report"],
     ["Earlier lab results", "Missing papers, so tests are repeated", "Results and trends on screen"],
     ["Knowing when to see a doctor", "Guesswork, or a single worrying number", "A suggested check-up when a value "
@@ -680,11 +681,11 @@ P("A doctor\u2019s decision is only as good as the information in front of them.
   "anything. It puts the history in order so that the doctor can.")
 
 # ================================================================== 6c. comparison
-H1("What Sets Health Portfolio Apart")
-P("People already keep health information in many ways. The table compares Health Portfolio with the usual "
+H1("What Sets Healthify Apart")
+P("People already keep health information in many ways. The table compares Healthify with the usual "
   "alternatives. It describes what each kind of tool typically offers; individual products differ.")
 table(["Feature", "Paper files", "Photos / chat apps", "One lab\u2019s app", "Document lockers", "Fitness apps",
-       "Health Portfolio"], [
+       "Healthify"], [
     ["All records in one place", "No", "Partly", "No", "Partly", "No", "**Yes**"],
     ["Reads and explains values", "No", "No", "Partly", "No", "No", "**Yes**"],
     ["Trends across labs and years", "No", "No", "Partly", "No", "Partly", "**Yes**"],
@@ -695,7 +696,7 @@ table(["Feature", "Paper files", "Photos / chat apps", "One lab\u2019s app", "Do
     ["Standard formats (FHIR, LOINC)", "No", "No", "Partly", "Partly", "Partly", "**Yes**"],
 ], widths=[4.4, 1.8, 2.1, 1.9, 2.1, 1.8, 1.9], size=8.5)
 H2("Key Differences")
-P("Most tools keep a report as a picture or a file. Health Portfolio reads the values inside it, so it can compare "
+P("Most tools keep a report as a picture or a file. Healthify reads the values inside it, so it can compare "
   "them, chart them and explain them. That one difference makes most of the others possible.")
 bullets([
     "A doctor gets one ordered report instead of twenty forwarded photos.",
@@ -707,7 +708,7 @@ bullets([
 
 # ================================================================== 8. scope
 H1("Scope of the Project")
-P("Health Portfolio is designed for individuals and families who want to keep their own health records and share "
+P("Healthify is designed for individuals and families who want to keep their own health records and share "
   "them with their doctors.")
 H2("Key Scope Areas")
 numbered([
@@ -724,12 +725,12 @@ numbered([
     "SQL in a large, real application.",
 ])
 H2("Conclusion of Scope")
-P("Health Portfolio is useful today for a single person or a whole family. It can be extended with features such "
+P("Healthify is useful today for a single person or a whole family. It can be extended with features such "
   "as reading scanned reports, SMS reminders and Indian languages.")
 
 # ================================================================== 9. requirements
 H1("Software and Hardware Requirements")
-P("The following software and hardware are needed to develop and run Health Portfolio smoothly.")
+P("The following software and hardware are needed to develop and run Healthify smoothly.")
 H2("1. Software Requirements")
 table(["Software", "Purpose"], [
     ["Windows 10/11, Linux or macOS", "Operating system for the computer that runs the server"],
@@ -768,7 +769,7 @@ bullets([
     "When records are shared, by photo on a messaging app for example, there is no control over who keeps them.",
 ])
 H2("2. Proposed System")
-P("Health Portfolio solves these problems with a single, secure web application:")
+P("Healthify solves these problems with a single, secure web application:")
 bullets([
     "**Digital records:** results, medicines, allergies and documents are stored safely in MySQL.",
     "**Automatic checking:** each result is compared with the correct range and alerts are raised automatically.",
@@ -778,7 +779,7 @@ bullets([
     "**Family and doctors:** linked family accounts after acceptance, and an expiring doctor\u2019s report link.",
 ])
 H2("3. Feasibility Study")
-table(["Type", "Why Health Portfolio is feasible"], [
+table(["Type", "Why Healthify is feasible"], [
     ["Technical", "Uses well-established, free tools (Python, Flask, MySQL); runs on an ordinary computer and is "
                   "already hosted online on a free plan"],
     ["Operational", "Simple screens and plain words; works on phones and installs like an app, so no special "
@@ -786,7 +787,7 @@ table(["Type", "Why Health Portfolio is feasible"], [
     ["Economic", "All software is free, and avoiding repeated tests and lost reports saves money for families"],
 ], widths=[3, 13])
 H2("Conclusion of System Analysis")
-P("The study shows that a digital, family-centred health record is needed and that Health Portfolio is "
+P("The study shows that a digital, family-centred health record is needed and that Healthify is "
   "technically possible, easy to use and economical. It removes the main problems of paper records while keeping "
   "the person in control of their own information.")
 
@@ -794,9 +795,9 @@ P("The study shows that a digital, family-centred health record is needed and th
 H1("System Design")
 P("System design describes how the proposed system is organised: how a user moves through it, how data flows, how "
   "the database is structured and which modules do which job.")
-H2("1. Flowchart of Health Portfolio")
+H2("1. Flowchart of Healthify")
 P("The flowchart shows the main path a person takes through the application.")
-figure(os.path.join(DIAG, "flowchart.png"), "Figure 3: Flowchart of Health Portfolio", width=13.2)
+figure(os.path.join(DIAG, "flowchart.png"), "Figure 3: Flowchart of Healthify", width=13.2)
 H2("2. Data Flow Diagram (Level 1)")
 P("The data flow diagram shows the three outside users (the person, linked family and a doctor), the five main "
   "processes and the data stores each one reads and writes.")
@@ -842,12 +843,12 @@ P("Keeping the logic (logic.py) separate from the web pages and the database mad
   "allowing only one result per test per day.")
 
 # ================================================================== 11a. smart features
-H1("Smart Features: How Health Portfolio Thinks")
-P("Health Portfolio does more than store files: it reads, checks and explains health data. These **smart features** "
+H1("Smart Features: How Healthify Thinks")
+P("Healthify does more than store files: it reads, checks and explains health data. These **smart features** "
   "use clear rules and published medical models, written in Python, to turn numbers into useful advice.")
 figure(os.path.join(DIAG, "smart.png"), "Figure 6: How a lab report becomes status, alerts and advice", width=13.5)
 H2("Intelligent Techniques Used")
-table(["Technique", "What it means", "Where Health Portfolio uses it"], [
+table(["Technique", "What it means", "Where Healthify uses it"], [
     ["Rule-based expert system", "Decisions made by rules that encode expert knowledge",
      "Reference ranges by test, gender and age; borderline bands; alerts; guidance"],
     ["Pattern over time", "Acting on a repeated pattern, not a single value",
@@ -869,7 +870,7 @@ numbered([
     "One normal result among the newest three ends the suggestion, because the value is no longer consistently off.",
 ])
 H2("Why Clear Rules Instead of Machine Learning")
-P("In health, answers must be explainable, so Health Portfolio uses transparent rules and published models instead "
+P("In health, answers must be explainable, so Healthify uses transparent rules and published models instead "
   "of a trained machine-learning model:")
 bullets([
     "**Every result can be explained:** the app can show exactly which range and which rule it used.",
@@ -913,9 +914,9 @@ bullets([
 
 # ================================================================== 11c. prototype
 H1("Prototype Development")
-P("Health Portfolio was built in stages. Each version was tested before the next one started.")
+P("Healthify was built in stages. Each version was tested before the next one started.")
 table(["Version", "What was added or changed"], [
-    ["1 and 2", "Basic health portfolio: results, reference ranges, alerts, charts, login with lock-out"],
+    ["1 and 2", "A basic health record: results, reference ranges, alerts, charts, login with lock-out"],
     ["2.1", "A whole lab report in one go, safe password recovery, input checks"],
     ["3", "Medicines, conditions and allergies, 13 more tests (48 in all)"],
     ["3.1 \u2013 3.2", "Reading lab report PDFs; installable on phones; email reminders"],
@@ -925,14 +926,14 @@ table(["Version", "What was added or changed"], [
     ["Design 6.0", "A calmer design for phones and computers, light and dark mode"],
     ["6.0", "Simplified: hospital side, medicine chart and CSV options removed; one structured doctor\u2019s report; "
             "check-ups as doctor visits plus suggested check-ups; quicker pages"],
-    ["6.1", "Linked family accounts: request, accept with a relation, see each other\u2019s record"],
+    ["6.1", "Linked family accounts: request, accept with a relation, see each other\u2019s record; the app, first called Health\u00a0Portfolio, is named Healthify"],
 ], widths=[3, 13], size=9)
 H2("Why the Hospital Locker Was Removed")
 P("Version 4 added a hospital portal: hospitals asked for access with a locker number and the patient approved. It "
   "worked and passed its tests, but it made the app large, slower and harder to explain, and a real hospital "
   "would need contracts and training before it could use it. One doctor\u2019s report link gives a doctor the same "
-  "information with no hospital set-up at all, so in version 6 the locker was removed and the app was renamed "
-  "back to Health Portfolio. This was a design-thinking decision: test an idea, then keep only what serves the "
+  "information with no hospital set-up at all, so in version 6 the locker was removed. "
+  "This was a design-thinking decision: test an idea, then keep only what serves the "
   "user.")
 H2("Tools Used to Build the Prototype")
 bullets([
@@ -1043,7 +1044,7 @@ bullets([
 
 # ================================================================== 15. conclusion
 H1("Conclusion")
-P("We set out to replace a folder of papers, and for a person or a family Health Portfolio now does that. Results, "
+P("We set out to replace a folder of papers, and for a person or a family Healthify now does that. Results, "
   "medicines, visits and documents are in one place. The app explains the numbers in plain words and notices when a "
   "value keeps staying off. Family members can look out for each other, and a doctor can read the whole history from "
   "a single link.")
@@ -1056,7 +1057,7 @@ P("Above all, we learnt to treat other people\u2019s health information with car
   "private text is encrypted, and nothing is shared until the person says so.")
 
 H2("Future Scope")
-P("Health Portfolio can be developed further in several ways:")
+P("Healthify can be developed further in several ways:")
 bullets([
     "**Reading scanned reports:** use OCR to read photos and scanned lab reports.",
     "**Reminders:** phone notifications and SMS for check-ups and doctor visits.",
@@ -1069,7 +1070,7 @@ bullets([
 # ================================================================== 16. bibliography
 H1("Bibliography / References")
 numbered([
-    "Health Portfolio source code and README \u2013 " + GITHUB,
+    "Healthify source code and README \u2013 " + GITHUB,
     "CBSE Class XII Computer Science (083) Syllabus, " + YEAR + ".",
     "Sumita Arora \u2013 Computer Science with Python, Class XII, Dhanpat Rai & Co.",
     "Python documentation \u2013 https://docs.python.org/3/",
@@ -1094,11 +1095,17 @@ tree = CL.load()
 n_files, n_lines = CL.stats(tree)
 CL.add_styles(doc)
 H1("Source Code")
-for text in CL.about(n_files, n_lines):
-    P(text)
-H2("Folders and Files")
-CL.print_index(doc, add_field, tree)
-CL.print_code(doc, tree)
+P(f"The complete source code is submitted with this report as a separate document, **Healthify: Source Code**. "
+  f"It holds all **{n_files} files** of the app, printed as {sum(n_lines.values()):,} numbered lines: "
+  + ", ".join(f"{la} {n:,}" for la, n in sorted(n_lines.items(), key=lambda x: -x[1])) + ".")
+P("The index below shows what is in it. Inside the main folder there is one folder for each language, and inside each "
+  "language there is a folder for each feature of the app, with the files that make it work. Code that every feature "
+  "needs is under App Core. **The page numbers are those of the source code document.**")
+P("Comments and blank lines are left out of the printed code, and app.py is printed feature by feature. config.py is "
+  "not printed, because it holds the real database password and encryption keys.")
+P("The same code is on GitHub: " + GITHUB, "left")
+H2("Index of the Source Code")
+CL.print_index(doc, add_field, tree, CL.read_index(os.path.join(HERE, "..", "Healthify_Source_Code.pdf")))
 
 doc.save(OUT)
 print("saved", OUT)

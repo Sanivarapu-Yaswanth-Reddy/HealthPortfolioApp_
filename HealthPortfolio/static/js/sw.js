@@ -1,4 +1,4 @@
-/* Health Portfolio service worker (served at /sw.js).
+/* Healthify service worker (served at /sw.js).
 
    It lets the app be installed and shows a friendly page when there is no connection.
    Privacy rule: only the app's own files (CSS, JavaScript, icons) and the offline page are
@@ -6,7 +6,7 @@
    never cached, the same as the "Cache-Control: no-store" header the server sends. */
 "use strict";
 
-var CACHE = "health-portfolio-v3";   // v3: static files are versioned, so they are served from the cache
+var CACHE = "healthify-v4";   // v4: the new name; since v3 static files are versioned, so they are served from the cache
 var PRECACHE = ["/offline", "/static/css/style.css", "/static/js/app.js", "/static/favicon.svg", "/static/icons.svg",
                 "/static/icons/icon-192.png"];
 

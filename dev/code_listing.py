@@ -22,7 +22,7 @@ from code_compact import compact, compact_python, pack, sql_statements
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.join(HERE, "..", "HealthPortfolio")
 CORE, DATABASE = "App Core", "Database"
-MAIN = "Health Portfolio"
+MAIN = "Healthify"
 LANGUAGES = ("Python", "HTML", "CSS", "JavaScript", "SQL", "Settings")
 
 # folder: (what it is, whole files, parts of app.py, tables from the schema)
@@ -190,7 +190,7 @@ def about(n_files, lines):
     """The opening paragraphs of the listing."""
     langs = ", ".join(f"{la} {n:,}" for la, n in sorted(lines.items(), key=lambda x: -x[1]))
     return [
-        f"This is the complete code of Health Portfolio: **{n_files} files**, printed as {sum(lines.values()):,} "
+        f"This is the complete code of Healthify: **{n_files} files**, printed as {sum(lines.values()):,} "
         f"numbered lines ({langs}).",
         "The index is a folder tree. Inside the main folder there is one folder for each language, and inside each "
         "language there is a folder for each feature of the app, with the files that make it work. Code that every "
@@ -308,25 +308,54 @@ def _bookmark(p, name, n):
     p._p.append(_el("bookmarkEnd", id=str(n)))
 
 
-def print_index(doc, add_field, tree):
-    """Main folder -> language -> feature -> file, in two columns. dev/finish_project_report.ps1 fills in the pages."""
+def read_index(pdf):
+    """The page numbers printed in the index of the finished source code PDF: {(language, feature, file): "43, 47"}
+    and {language: "40"}."""
+    import pymupdf
+    pages, lang, feature, on = {}, None, None, False
+    for page in list(pymupdf.open(pdf))[:6]:
+        for ln in page.get_text().split("\n"):
+            ln = ln.strip()
+            on = on or ln == MAIN
+            m = re.match(r"^(\S.*?)[ .\t]{2,}([\d, ]+)$", ln)
+            name = m.group(1) if m else ln
+            if on and m and name in LANGUAGES:
+                lang = name
+                pages[lang] = m.group(2).strip()
+            elif on and not m and name in STRUCTURE:
+                feature = name
+            elif on and m and lang:
+                pages[lang, feature, name] = m.group(2).strip()
+    return pages
+
+
+def print_index(doc, add_field, tree, pages=None):
+    """Main folder -> language -> feature -> file, in two columns. dev/finish_project_report.ps1 fills in the pages.
+    With pages (from read_index) the numbers are those of the separate source code PDF."""
     places, _ = _places(tree)
     _columns(doc.add_section(WD_SECTION.CONTINUOUS), 2)
     doc.add_paragraph(MAIN, style="Tree Main")
     for la, files in tree:
         p = doc.add_paragraph(la + "\t", style="Tree Language")
-        add_field(p.add_run(), f"PAGEREF c_lang_{la} \\h")
+        if pages:
+            p.add_run(pages[la])
+        else:
+            add_field(p.add_run(), f"PAGEREF c_lang_{la} \\h")
         for feature in STRUCTURE:
             here = [(path, places[la, feature, path]) for path, _ in files if (la, feature, path) in places]
             if here:
                 doc.add_paragraph(feature, style="Tree Feature")
             for path, marks in here:
                 p = doc.add_paragraph(_short(path) + "\t", style="Tree File")
+                if pages:
+                    p.add_run(pages[la, feature, _short(path)])
+                    continue
                 for i, m in enumerate(marks):
                     if i:
                         p.add_run(", ")
                     add_field(p.add_run(), f"PAGEREF {m} \\h")
-    _columns(doc.add_section(WD_SECTION.NEW_PAGE), 1)
+    if not pages:
+        _columns(doc.add_section(WD_SECTION.NEW_PAGE), 1)
 
 
 def _code_line(doc, number, line, before):

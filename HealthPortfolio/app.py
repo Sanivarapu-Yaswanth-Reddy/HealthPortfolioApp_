@@ -1,4 +1,4 @@
-"""Health Portfolio: Flask app.
+"""Healthify: Flask app.
 
 Routes and SQL live here. Calculations (status, ranges, validation, charts)
 live in logic.py, and the database connection lives in db.py.
@@ -958,8 +958,8 @@ def finish_login(user, next_url=None):
         execute("INSERT INTO user_devices (user_id, token_hash, first_seen, last_seen) VALUES (%s, %s, %s, %s)",
                 (user["user_id"], th, t, t))
         if known and user.get("email") and user.get("email_verified"):
-            send_mail(user["email"], "New sign-in to your Health Portfolio",
-                      f"Hello {user['name'].split(' ')[0]},\n\nYour Health Portfolio account was signed in to from a "
+            send_mail(user["email"], "New sign-in to your Healthify account",
+                      f"Hello {user['name'].split(' ')[0]},\n\nYour Healthify account was signed in to from a "
                       f"new browser or device on {t:%d %b %Y at %H:%M}.\n\nIf this was you, there is nothing to do.\n"
                       "If it was not you, change your password now (Profile), turn on two-step sign-in, and "
                       "file a grievance on the Your data rights page.\n", "the new sign-in email")
@@ -992,7 +992,7 @@ def login_code():
                         (login_code_hash(row["user_id"], code), datetime.now() + timedelta(minutes=LOGIN_CODE_MINUTES), row["user_id"]))
                 commit()
                 if send_mail(row["email"], f"Your sign-in code: {code}",
-                             f"Hello {row['name'].split(' ')[0]},\n\nYour Health Portfolio sign-in code is {code}.\n"
+                             f"Hello {row['name'].split(' ')[0]},\n\nYour Healthify sign-in code is {code}.\n"
                              f"It works once, for {LOGIN_CODE_MINUTES} minutes.\n\n"
                              "If you are not signing in right now, someone knows your password: change it in Profile.\n",
                              "the sign-in code"):
@@ -1147,7 +1147,7 @@ def export_everything():
     }
     body = json.dumps(data, indent=2, ensure_ascii=False, default=str)
     return Response(body, mimetype="application/json",
-                    headers={"Content-Disposition": f"attachment; filename=health-portfolio-everything-{date.today()}.json"})
+                    headers={"Content-Disposition": f"attachment; filename=healthify-everything-{date.today()}.json"})
 
 
 @app.route("/export/fhir.json")
@@ -1487,7 +1487,7 @@ def stop_reminders(token):
         return render_template("notice.html", title="Reminders stopped",
                                message="You will get no more reminder emails. You can switch them on again in Profile.")
     return render_template("notice.html", title="Stop reminder emails?",
-                           message="Press the button to stop all Health Portfolio reminder emails.",
+                           message="Press the button to stop all Healthify reminder emails.",
                            confirm_label="Stop reminder emails")
 
 # ====================================================================== install on a phone, health check
@@ -1498,7 +1498,7 @@ def manifest():
     """Lets phones and computers install the app (Add to Home screen)."""
     icon = lambda size, purpose="any": {"src": url_for("static", filename=f"icons/icon-{size}{'-maskable' if purpose == 'maskable' else ''}.png"),
                                         "sizes": f"{size}x{size}", "type": "image/png", "purpose": purpose}
-    data = {"name": "Health Portfolio", "short_name": "Health Portfolio", "start_url": "/dashboard", "scope": "/",
+    data = {"name": "Healthify", "short_name": "Healthify", "start_url": "/dashboard", "scope": "/",
             "display": "standalone", "background_color": "#f2f2f7", "theme_color": "#0b7a6f",
             "description": "Your lab results, check-ups and health record in one place.",
             "icons": [icon(192), icon(512), icon(512, "maskable")]}

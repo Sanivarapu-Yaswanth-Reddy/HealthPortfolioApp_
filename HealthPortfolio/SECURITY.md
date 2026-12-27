@@ -1,4 +1,4 @@
-# Security of Health Portfolio (version 6.0)
+# Security of Healthify (version 6.0)
 
 This file says what the app protects, from whom, how, what was tested, and what is still
 missing. It also has the steps to follow if data is ever exposed. Keep it up to date when

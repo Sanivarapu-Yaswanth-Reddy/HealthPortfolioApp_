@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>{% block title %}Home{% endblock %} · Health Portfolio</title>
+  <title>{% block title %}Home{% endblock %} · Healthify</title>
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
   <link rel="manifest" href="{{ url_for('manifest') }}">
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
@@ -25,7 +25,7 @@
   <aside class="sidebar" aria-label="Main">
     <a class="brand" href="{{ url_for('dashboard') }}">
       <img src="{{ url_for('static', filename='favicon.svg') }}" alt="" width="30" height="30">
-      <span>Health Portfolio</span>
+      <span>Healthify</span>
     </a>
     <nav class="side-nav">
       {% macro side(endpoint, label, ico, also=()) -%}
@@ -66,7 +66,7 @@
     <div class="topbar-inner">
       <a class="brand" href="{{ url_for('dashboard') if session.get('user_id') else url_for('home') }}">
         <img src="{{ url_for('static', filename='favicon.svg') }}" alt="" width="28" height="28">
-        <span>Health Portfolio</span>
+        <span>Healthify</span>
       </a>
       {% if session.get('user_id') %}
         <a class="mobile-user" href="{{ url_for('profile') }}" aria-label="Profile and settings">
@@ -121,7 +121,7 @@
   </main>
 
   <footer class="footer">
-    <p>Health Portfolio shows general information based on typical reference ranges, which differ between labs. It is not a diagnosis or medical advice. Always discuss your results with a doctor.</p>
+    <p>Healthify shows general information based on typical reference ranges, which differ between labs. It is not a diagnosis or medical advice. Always discuss your results with a doctor.</p>
     <p><a href="{{ url_for('privacy_notice') }}">Privacy notice</a>{% if g.get('user') %} · <a href="{{ url_for('rights_page') }}">Your data rights</a>{% endif %}</p>
   </footer>
   </div>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-  <!-- Health Portfolio icon set (version 6): 24x24 line icons, drawn with currentColor so they follow the text colour.
+  <!-- Healthify icon set (version 6): 24x24 line icons, drawn with currentColor so they follow the text colour.
        Use:  <svg class="icon"><use href="/static/icons.svg#today"/></svg>  (the icon() helper in app.py writes this). -->
   <symbol id="today" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/></g></symbol>
   <symbol id="results" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6"/><path d="M10 3.5v6L5.2 17.6A2 2 0 0 0 6.9 20.5h10.2a2 2 0 0 0 1.7-2.9L14 9.5v-6"/><path d="M7.5 14.5h9"/></g></symbol>

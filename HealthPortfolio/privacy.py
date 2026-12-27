@@ -85,7 +85,7 @@ def latest_consents(rows):
 
 def grievance_email(ref, category, name, text, due):
     return (f"Grievance {ref}: {GRIEVANCE_CATEGORIES.get(category, category)}",
-            "\n".join([f"A grievance was filed in Health Portfolio by {name}.", "",
+            "\n".join([f"A grievance was filed in Healthify by {name}.", "",
                        f"Reference: {ref}", f"About: {GRIEVANCE_CATEGORIES.get(category, category)}",
                        f"Reply by: {due:%d %b %Y} (at the latest)", "", text, "",
                        "Answer it with:  python grievances.py reply " + ref + ' "your answer"', ""]))

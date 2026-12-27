@@ -1,4 +1,4 @@
-"""Builds the Health Portfolio source code listing as a Word file, in the same style as the project report.
+"""Builds the Healthify source code listing as a Word file, in the same style as the project report. It starts with the index: no cover, no introduction.
 
 The code is printed compactly and continuously, with a folder tree as index, by dev/code_listing.py. config.py is left out
 because it holds the real database password and keys; demo passwords are masked.
@@ -12,8 +12,7 @@ import re
 import sys
 
 from docx import Document
-from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
@@ -33,9 +32,10 @@ INK = RGBColor(0x1E, 0x1E, 0x22)
 GREY = RGBColor(0x59, 0x59, 0x60)
 FONT, MONO = "Arial", "Consolas"
 YEAR = "2026-27"
-TITLE = "HEALTH PORTFOLIO: A PERSONAL HEALTH RECORD FOR FAMILIES AND DOCTORS"
+TITLE = "HEALTHIFY: A PERSONAL HEALTH RECORD FOR FAMILIES AND DOCTORS"
 STUDENTS = [("S. Yaswanth Reddy", "27"), ("V. Chandrahas Varma", "32")]
 CLASS_SECTION = "XII - B"
+FIRST_PAGE = 38
 
 doc = Document()
 sec = doc.sections[0]
@@ -132,57 +132,20 @@ def gap(n=1):
         doc.add_paragraph().paragraph_format.space_after = Pt(0)
 
 
-# ================================================================== cover
-gap(2)
-P("COMPUTER SCIENCE INVESTIGATORY PROJECT", "center", size=20, color=RED).runs[0].bold = True
-gap(1)
-P("TITLE: **" + TITLE + "**", "center", size=12.5)
-gap(1)
-P("SOURCE CODE", "center", size=18, color=BLUE).runs[0].bold = True
-gap(1)
-p = P("**ACADEMIC YEAR**", "center", size=12)
-p.paragraph_format.space_after = Pt(0)
-P("**" + YEAR + "**", "center", size=12)
-gap(1)
-p = doc.add_paragraph()
-p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-p.add_run().add_picture(LOGO, width=Cm(3.4))
-gap(1)
-P("DELHI PUBLIC SCHOOL", "center", size=16, color=GREEN).runs[0].bold = True
-P("**NACHARAM, SECUNDERABAD**", "center", size=10.5)
-gap(2)
-p = P("SUBMITTED BY", "center", size=10, italic=True)
-p.paragraph_format.space_after = Pt(2)
-t = doc.add_table(rows=3, cols=2)
-t.style = "Table Grid"
-t.alignment = WD_TABLE_ALIGNMENT.CENTER
-for i, (lab, values) in enumerate((("NAMES OF THE STUDENTS", [n for n, _ in STUDENTS]),
-                                   ("CLASS / SECTION", [CLASS_SECTION]),
-                                   ("ROLL NO.", [r for _, r in STUDENTS]))):
-    left, right = t.rows[i].cells
-    rr = left.paragraphs[0].add_run(lab)
-    rr.bold, rr.font.size = True, Pt(9.5)
-    for k, v in enumerate(values):
-        para = right.paragraphs[0] if k == 0 else right.add_paragraph()
-        para.paragraph_format.space_after = Pt(0)
-        para.add_run(v).font.size = Pt(10.5)
-    left.width, right.width = Cm(5.5), Cm(8.5)
-    t.rows[i].height = Cm(0.9)
-
-# ================================================================== about and index
+# ================================================================== index
 tree = CL.load()
 n_files, n_lines = CL.stats(tree)
-p = doc.add_paragraph()
-p.add_run().add_break(WD_BREAK.PAGE)
-P("ABOUT THIS CODE", "left", size=16, color=RED).runs[0].bold = True
-for text in CL.about(n_files, n_lines):
-    P(text)
-P("The same code is on GitHub: https://github.com/Sanivarapu-Yaswanth-Reddy/HealthPortfolioApp_", "left")
 P("INDEX", "left", size=16, color=RED).runs[0].bold = True
 CL.print_index(doc, add_field, tree)
 
 # ================================================================== the code
 CL.print_code(doc, tree)
+
+# the pages follow on from the report's; later sections simply continue
+start = OxmlElement("w:pgNumType")
+start.set(qn("w:start"), str(FIRST_PAGE))
+first = doc.sections[0]._sectPr
+first.find(qn("w:cols")).addprevious(start) if first.find(qn("w:cols")) is not None else first.append(start)
 
 doc.save(OUT)
 print("saved", OUT, "files:", n_files, "lines:", sum(n_lines.values()))

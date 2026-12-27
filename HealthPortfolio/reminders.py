@@ -43,11 +43,11 @@ def compose(first_name, d, app_url, stop_url):
     if d["meds_ending"]:
         lines.append(f"- {_n(d['meds_ending'], 'medicine course ends', 'medicine courses end')} within a week")
     total = d["visits"] + d["suggested"] + d["meds_ending"]
-    subject = f"Health Portfolio: {_n(total, 'thing needs', 'things need')} your attention"
+    subject = f"Healthify: {_n(total, 'thing needs', 'things need')} your attention"
     body = "\n".join([
         f"Hello {first_name},",
         "",
-        "Your Health Portfolio has a few things for you:",
+        "Healthify has a few things for you:",
         "",
         *lines,
         "",
@@ -57,15 +57,15 @@ def compose(first_name, d, app_url, stop_url):
         "",
         f"You get at most one of these a week. To stop them: {stop_url}",
         "",
-        "Health Portfolio gives general information, not medical advice.",
+        "Healthify gives general information, not medical advice.",
     ])
     return subject, body
 
 
 def verification_email(first_name, link):
-    return ("Confirm your email for Health Portfolio",
+    return ("Confirm your email for Healthify",
             "\n".join([f"Hello {first_name},", "",
-                       "Please confirm that this is your email address for Health Portfolio reminders:", "",
+                       "Please confirm that this is your email address for Healthify reminders:", "",
                        link, "",
                        "The link works for 3 days. If you did not ask for this, ignore this email: nothing will be sent to you.",
                        ""]))

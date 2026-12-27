@@ -85,7 +85,7 @@ W, H = 520, 640
 pg = doc.new_page(width=W, height=H)
 cx = W / 2
 start = oval(pg, (cx - 55, 15, cx + 55, 45), "START")
-openapp = box(pg, (cx - 118, 70, cx + 118, 102), "Open Health Portfolio in a browser or phone")
+openapp = box(pg, (cx - 118, 70, cx + 118, 102), "Open Healthify in a browser or phone")
 d1 = diamond(pg, (cx - 85, 125, cx + 85, 185), "Has an\naccount?")
 reg = box(pg, (W - 150, 135, W - 15, 175), "Register (18+)\nget recovery code", size=9)
 login = box(pg, (cx - 110, 210, cx + 110, 245), "Log in (password + optional 2-step code)")
@@ -232,7 +232,7 @@ pg.insert_text((15, 455), "PK = primary key    FK = foreign key    1 / N = one-t
 save(doc, "er.png")
 print("done")
 
-# ---------------------------------------------------------------- hub: Health Portfolio as one centralised unit
+# ---------------------------------------------------------------- hub: Healthify as one centralised unit
 doc = pymupdf.open()
 W, H = 560, 450
 pg = doc.new_page(width=W, height=H)
@@ -262,7 +262,7 @@ for i, (title, sub, fill, stroke) in enumerate(spokes):
     centre_text(pg, pymupdf.Rect(rect.x0, rect.y0 + 16, rect.x1, rect.y1 - 2), sub, 7.5)
 pg.draw_circle((cx, cy), 62, color=TEAL, fill=TEAL, width=1)
 pg.draw_circle((cx, cy), 68, color=TEAL, width=1.2)
-centre_text(pg, pymupdf.Rect(cx - 60, cy - 30, cx + 60, cy + 30), "HEALTH\nPORTFOLIO\none record,\nyour control", 9.5, True, (1, 1, 1))
+centre_text(pg, pymupdf.Rect(cx - 60, cy - 30, cx + 60, cy + 30), "HEALTHIFY\none record,\nyour control", 9.5, True, (1, 1, 1))
 save(doc, "hub.png")
 print("hub done")
 

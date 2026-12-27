@@ -1,9 +1,9 @@
-# Health Portfolio: A Personal Health Record for Families and Doctors
+# Healthify: A Personal Health Record for Families and Doctors
 
 A Class XII Computer Science investigatory project (CBSE, 2026-27) by **S. Yaswanth Reddy** and
 **V. Chandrahas Varma**, Class XII - B, Delhi Public School, Nacharam, Secunderabad.
 
-Health Portfolio replaces the folder of lab reports and prescriptions that most families keep at home. It stores
+Healthify replaces the folder of lab reports and prescriptions that most families keep at home. It stores
 results, medicines, allergies, doctor visits and documents in one place, explains what the numbers mean, and lets
 family members and doctors see the record only when the person agrees.
 
@@ -12,8 +12,8 @@ health information).
 
 ## Documents
 
-- [Project report with the complete source code (PDF)](Health_Portfolio_Project.pdf)
-- [Source code on its own (PDF)](Health_Portfolio_Source_Code.pdf)
+- [Project report (PDF)](Healthify_Project.pdf)
+- [Complete source code (PDF)](Healthify_Source_Code.pdf)
 
 ## Main features
 
@@ -80,7 +80,8 @@ and run `sql/03_upgrade_v6.sql`; it deletes the old hospital tables. `config.py`
 
 ## About the name
 
-An earlier version was called MediLocker and had a hospital side. It was removed in version 6 to keep the app simple;
-the report explains why.
+The app was first called Health Portfolio, which is why the code folder and this repository still carry that name. For a
+while it was MediLocker and had a hospital side; that was removed in version 6 to keep the app simple, and the report
+explains why.
 
 This is a school project. It gives general health information, not medical advice.

@@ -83,7 +83,7 @@ def build(people, conditions, latest, today=None):
 
 
 def as_text(rep):
-    lines = [f"Health Portfolio: anonymised statistics ({rep['generated']})",
+    lines = [f"Healthify: anonymised statistics ({rep['generated']})",
              f"People: {rep['people']} ({rep['adults']} adults, {rep['children']} children). Numbers below {SUPPRESS} are shown as <{SUPPRESS}.", ""]
     for title, head, rows in rep["tables"]:
         lines.append(title)

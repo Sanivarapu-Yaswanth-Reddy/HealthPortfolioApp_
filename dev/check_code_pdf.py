@@ -25,6 +25,9 @@ for pdf in sys.argv[1:]:
     body = "".join(squeeze(p.get_text(clip=pymupdf.Rect(0, 0, 595, 790))) for p in d)
     missing = [r for r in rows if squeeze(r) not in body]
     text = "".join(pages)
+    shift = int(re.findall(r"^\s*(\d+)\s*$", d[0].get_text(clip=pymupdf.Rect(0, 790, 595, 842)), re.M)[-1]) - 1
+    run = [re.findall(r"\d+", p.get_text(clip=pymupdf.Rect(0, 790, 595, 842))) for p in d]
+    odd = [i + 1 for i, r in enumerate(run) if r != [str(i + 1 + shift)]]
     first = next(i for i, t in enumerate(pages) if re.search(rf"^{L.MAIN}\s*$", t, re.M) and "app.py" in t)
     index, lang, feature, bad, n = [], None, None, [], 0
     for t in pages[first:first + 4]:
@@ -43,11 +46,20 @@ for pdf in sys.argv[1:]:
         elif m and (lang, feature, name) in short:
             n += 1
             for pg in re.findall(r"\d+", m.group(2)):
-                t = pages[int(pg) - 1]
+                t = pages[int(pg) - 1 - shift]
                 if not re.search(rf"^{re.escape(name)}\s*$", t, re.M) and not re.search(rf"^{re.escape(feature)}\s*$", t, re.M):
                     bad.append((lang, feature, name, pg))
+    # every place where a feature's code starts must be among the pages listed for it
+    listed, flat = L.read_index(pdf) if first < 6 else {}, [squeeze(t) for t in pages]
+    for la, files in tree if listed else []:
+        for path, runs in files:
+            for feat, code in runs:
+                at = {str(i + 1 + shift) for i, t in enumerate(flat) if squeeze(code.split("\n")[0])[:60] in t}
+                if not at & set(re.findall(r"\d+", listed[la, feat, L._short(path)])):
+                    bad.append(("place not listed", feat, path, sorted(at)[:3]))
     print(os.path.basename(pdf), len(d), "pages | rows", len(rows), "missing", len(missing), "| secrets",
           text.count("Demo1234") + text.count("DEMOCITY"), "| index entries", n, "of", len(places), "wrong", bad[:5],
-          "| errors", text.count("Error!"))
+          "| errors", text.count("Error!"),
+          f"| printed pages {1 + shift}-{len(d) + shift}, misnumbered", odd)
     for m in missing[:4]:
         print("   ", m[:120])

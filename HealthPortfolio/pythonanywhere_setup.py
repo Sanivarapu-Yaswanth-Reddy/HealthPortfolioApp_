@@ -61,11 +61,11 @@ SMTP_HOST = ""          # emails are written to the outbox folder, not sent
 SMTP_PORT = 587
 SMTP_USER = ""
 SMTP_PASSWORD = ""
-MAIL_FROM = "Health Portfolio demo <no-reply@example.org>"
+MAIL_FROM = "Healthify demo <no-reply@example.org>"
 
 DATA_KEYS = {{"k1": {data_key!r}}}
 DATA_KEY_ID = "k1"
-GRIEVANCE_NAME = "Health Portfolio demo"
+GRIEVANCE_NAME = "Healthify demo"
 GRIEVANCE_EMAIL = "grievance@example.org"
 '''
     with open(path, "w", encoding="utf-8") as f:
@@ -87,7 +87,7 @@ def make_database(dbfile):
         print(f"demo database already there: {dbfile}")
 
 
-WSGI = '''# PythonAnywhere WSGI file for the Health Portfolio demo (written by pythonanywhere_setup.py)
+WSGI = '''# PythonAnywhere WSGI file for the Healthify demo (written by pythonanywhere_setup.py)
 import os
 import sys
 

@@ -42,7 +42,7 @@ class Wording(unittest.TestCase):
     def test_numbers_only_never_names(self):
         d = {"visits": 2, "suggested": 1, "meds_ending": 1}
         subject, body = reminders.compose("Ravi", d, "https://app.example", "https://app.example/reminders/stop/x")
-        self.assertEqual(subject, "Health Portfolio: 4 things need your attention")
+        self.assertEqual(subject, "Healthify: 4 things need your attention")
         self.assertIn("2 doctor visits are in the next week", body)
         self.assertIn("1 check-up is suggested by your results", body)
         self.assertIn("1 medicine course ends within a week", body)
@@ -52,7 +52,7 @@ class Wording(unittest.TestCase):
 
     def test_singular(self):
         subject, _ = reminders.compose("A", {"visits": 1, "suggested": 0, "meds_ending": 0}, "u", "s")
-        self.assertEqual(subject, "Health Portfolio: 1 thing needs your attention")
+        self.assertEqual(subject, "Healthify: 1 thing needs your attention")
 
     def test_verification(self):
         subject, body = reminders.verification_email("Asha", "https://app.example/email/verify/abc")

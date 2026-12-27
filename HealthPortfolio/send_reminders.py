@@ -29,7 +29,7 @@ from db import commit, execute, query  # noqa: E402
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Send Health Portfolio reminder emails.")
+    ap = argparse.ArgumentParser(description="Send Healthify reminder emails.")
     ap.add_argument("--dry-run", action="store_true", help="write emails to the outbox folder, change nothing")
     ap.add_argument("--user", help="only this username")
     ap.add_argument("--force", action="store_true", help="ignore the once-a-week limit")
